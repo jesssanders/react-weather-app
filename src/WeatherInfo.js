@@ -1,9 +1,31 @@
 import React from "react";
 import { FormattedDate, FormattedTime } from "./FormattedDate";
 import WeatherIcon from "./WeatherIcon";
+import { ChangeToF, ChangeToMPH } from "./ChangeUnits";
 
 export default function WeatherInfo(props) {
   const today = new Date();
+
+  function DisplayTemp(temp) {
+    if (props.selectedUnit === "C") {
+      return `${Math.round(temp)}°`;
+    } else if (props.selectedUnit === "F") {
+      return `${Math.round(ChangeToF(temp))}°`;
+    } else {
+      return "Error showing correct units.";
+    }
+  }
+
+  function DisplayUnit() {
+    if (props.selectedUnit === "C") {
+      return "C";
+    } else if (props.selectedUnit === "F") {
+      return "F";
+    } else {
+      return "Error";
+    }
+  }
+
   return (
     <div>
       <div className="locationTimeHeader">
@@ -16,7 +38,7 @@ export default function WeatherInfo(props) {
           <FormattedTime date={today} />
         </span>
       </div>
-      <hr style={{ margin: "10px" }} />
+      <hr className="hr" />
 
       <div className="forecastContainer">
         <div className="currentTempContainer">
@@ -25,8 +47,8 @@ export default function WeatherInfo(props) {
               <WeatherIcon code={props.data.icon} size={50} />
             </div>
             <div className="temperature">
-              {Math.round(props.data.temperature)}°
-              <span className="unit">C</span>
+              {DisplayTemp(props.data.temperature)}
+              <span className="unit">{DisplayUnit()}</span>
             </div>
           </div>
           <div className="weatherDescription">{props.data.description}</div>
@@ -34,7 +56,13 @@ export default function WeatherInfo(props) {
         <div className="weatherDetailContainer">
           <div className="weatherDetailContent">
             <span className="weatherDetailLabel">💨 Wind:</span>
-            <span className="weatherDetailValue">{props.data.wind}km/h</span>
+            <span className="weatherDetailValue">
+              {props.selectedUnit === "C"
+                ? `${Math.round(props.data.wind)} km/h`
+                : props.selectedUnit === "F"
+                ? `${Math.round(ChangeToMPH(props.data.wind))} mph`
+                : "Error"}
+            </span>
           </div>
           <div className="weatherDetailContent">
             <span className="weatherDetailLabel">💧 Humidity:</span>
@@ -43,7 +71,7 @@ export default function WeatherInfo(props) {
           <div className="weatherDetailContent">
             <span className="weatherDetailLabel">🌡️ Feels Like:</span>
             <span className="weatherDetailValue">
-              {Math.round(props.data.feelsLike)}°C
+              {DisplayTemp(props.data.feelsLike)} {DisplayUnit()}
             </span>
           </div>
         </div>

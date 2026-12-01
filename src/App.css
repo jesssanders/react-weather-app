@@ -1,6 +1,10 @@
+/* background blue: #4eafc3 */
+/* search button blue: #074d5d */
+/* search button hover blue: #c4ecf5 */
+
 .App {
-  max-width: 700px;
-  margin: 30px auto;
+  max-width: 900px;
+  margin: 15px auto;
 }
 
 .App footer {
@@ -12,6 +16,7 @@
   border-radius: 10px;
   padding: 10px;
   margin: 10px 10px;
+  margin-bottom: 0;
 }
 
 .Container {
@@ -25,7 +30,7 @@
 }
 
 .weather {
-  margin: 20px 10px;
+  margin: 15px 10px;
   background-color: white;
   border-radius: 10px;
   padding: 10px 20px;
@@ -160,4 +165,105 @@
 .weatherDetailValue {
   font-size: 18px;
   font-weight: 700;
+}
+
+.forecastContainer {
+  display: flex;
+  justify-content: space-between;
+}
+
+.forecastDayContainer {
+  text-align: center;
+}
+
+.forecastDay {
+  margin-bottom: 8px;
+}
+/* 
+.forecastMaxTemp {
+} */
+
+.forecastMinTemp {
+  opacity: 70%;
+}
+
+.hr {
+  margin: 10px;
+}
+
+.iconWrapper {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.weatherTooltip {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #222;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+
+  /* Hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none;
+}
+
+/* Show text on hover */
+.iconWrapper:hover .weatherTooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.radioContainer {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 75%;
+  margin: 0 auto;
+  margin-bottom: 10px;
+}
+
+.radioGroup {
+  background-color: #c4ecf5;
+  width: fit-content;
+  border-radius: 30px;
+  padding: 5px;
+  display: flex;
+  gap: 3px;
+}
+
+.radio {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.radio input[type="radio"] {
+  appearance: none;
+}
+
+/* Default button look */
+.radio span {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Hover state ONLY when the input is NOT checked */
+.radio:hover input[type="radio"]:not(:checked) + span {
+  background-color: #4eafc3;
+}
+
+/* Selected background color */
+.radio input[type="radio"]:checked + span {
+  background-color: #074d5d;
+  color: #ffffff;
 }

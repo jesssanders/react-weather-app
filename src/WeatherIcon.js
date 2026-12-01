@@ -25,11 +25,16 @@ export default function WeatherIcon(props) {
   };
 
   return (
-    <ReactAnimatedWeather
-      icon={codeMapping[props.code]}
-      color="#1e1e1e"
-      size={props.size}
-      animate={true}
-    />
+    <div className="iconWrapper">
+      <ReactAnimatedWeather
+        icon={codeMapping[props.code]}
+        color="#1e1e1e"
+        size={props.size}
+        animate={true}
+      />
+      {props.description && (
+        <span className="weatherTooltip">{props.description}</span>
+      )}
+    </div>
   );
 }
